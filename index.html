@@ -135,6 +135,12 @@
       transition: border-color 0.2s;
     }
 
+    input:read-only, .auto-badge-input {
+      background-color: #ffeef4;
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
     input[type="file"] {
       padding: 10px;
       background-color: #fff0f5;
@@ -148,11 +154,16 @@
       background-color: #fff;
     }
 
-    .file-hint {
+    .file-hint, .deadline-hint {
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 4px;
       display: block;
+    }
+
+    .deadline-hint.h1-active {
+      color: var(--pink-dark);
+      font-weight: 700;
     }
 
     .row-2 {
@@ -231,8 +242,8 @@
       <div class="price-box">
         <h3>💸 Harga Pengerjaan</h3>
         <ul>
-          <li>• <b>Deadline normal:</b> Rp2.500/hal</li>
-          <li>• <b>Deadline H-1:</b> Rp3.500/hal</li>
+          <li>• <b>Deadline normal (&gt; 24 jam):</b> Rp2.500/hal</li>
+          <li>• <b>Deadline H-1 (&le; 24 jam):</b> Rp3.500/hal</li>
         </ul>
       </div>
       <div class="price-box">
@@ -306,14 +317,13 @@
       <div class="row-2">
         <div class="form-group">
           <label>⏰ Tanggal & Jam Deadline *</label>
-          <input type="datetime-local" id="deadline" required>
+          <input type="datetime-local" id="deadline" required onchange="hitungEstimasi()" oninput="hitungEstimasi()">
+          <span class="deadline-hint" id="info_selisih_deadline">Pilih tanggal deadline untuk cek tarif otomatis</span>
         </div>
         <div class="form-group">
-          <label>⚡ Kategori Deadline *</label>
-          <select id="kategori_deadline" onchange="hitungEstimasi()">
-            <option value="normal">Normal (Rp2.500/hal)</option>
-            <option value="h1">H-1 / Kilat (Rp3.500/hal)</option>
-          </select>
+          <label>⚡ Kategori Deadline (Otomatis)</label>
+          <input type="text" id="kategori_deadline_tampil" class="auto-badge-input" readonly value="Normal (Rp2.500/hal)">
+          <input type="hidden" id="kategori_deadline_kode" value="normal">
         </div>
       </div>
 
@@ -354,15 +364,54 @@
 <script>
   // ================= KONFIGURASI =================
   const NOMOR_WA_ADMIN = "628887727415";
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRF4aoJNTgw91-Ri7rQMfzNFMm4KrZWCDzGGzhGeZlELH_ZeifJXa3sZFvZgm4CSO9pg/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRF4aoJNTgw91-Ri7rQMfzNFMm4KrZWCDzGGzhGeZIELH_ZeifJXa3sZFvZgm4CSO9pg/exec";
   // ===============================================
 
   function formatRupiah(angka) {
     return "Rp" + angka.toLocaleString("id-ID");
   }
 
+  function tentukanKategoriDariDeadline() {
+    const deadlineInput = document.getElementById("deadline").value;
+    const tampilEl = document.getElementById("kategori_deadline_tampil");
+    const kodeEl = document.getElementById("kategori_deadline_kode");
+    const infoEl = document.getElementById("info_selisih_deadline");
+
+    if (!deadlineInput) {
+      tampilEl.value = "Normal (Rp2.500/hal)";
+      kodeEl.value = "normal";
+      infoEl.className = "deadline-hint";
+      infoEl.innerText = "Pilih tanggal deadline untuk cek tarif otomatis";
+      return "normal";
+    }
+
+    const sekarang = new Date();
+    const targetDeadline = new Date(deadlineInput);
+    const selisihJam = (targetDeadline - sekarang) / (1000 * 60 * 60);
+
+    // Jika sisa waktu <= 24 jam (H-1 atau mepet), otomatis Rp3.500/hal
+    if (selisihJam <= 24) {
+      tampilEl.value = "H-1 (Rp3.500/hal)";
+      kodeEl.value = "h1";
+      infoEl.className = "deadline-hint h1-active";
+      if (selisihJam < 0) {
+        infoEl.innerText = "⚡ Deadline mepet/terlewat -> Tarif H-1 (Rp3.500/hal)";
+      } else {
+        infoEl.innerText = `⚡ Sisa ±${Math.max(1, Math.ceil(selisihJam))} jam (H-1) -> Tarif Rp3.500/hal`;
+      }
+      return "h1";
+    } else {
+      tampilEl.value = "Normal (Rp2.500/hal)";
+      kodeEl.value = "normal";
+      infoEl.className = "deadline-hint";
+      const sisaHari = Math.floor(selisihJam / 24);
+      infoEl.innerText = `🗓️ Sisa ±${sisaHari} hari lagi -> Tarif Normal (Rp2.500/hal)`;
+      return "normal";
+    }
+  }
+
   function hitungEstimasi() {
-    const kategori = document.getElementById("kategori_deadline").value;
+    const kategori = tentukanKategoriDariDeadline();
     const halaman = parseInt(document.getElementById("jumlah_halaman").value) || 0;
     const referensi = parseInt(document.getElementById("jumlah_referensi").value) || 0;
 
@@ -377,7 +426,6 @@
 
   hitungEstimasi();
 
-  // Fungsi membaca file menjadi Base64
   function bacaFileBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -393,7 +441,6 @@
     const fileInput = document.getElementById("file_tugas");
     const file = fileInput.files[0];
 
-    // Validasi ukuran file maksimal 5MB
     if (file && file.size > 5 * 1024 * 1024) {
       alert("Ukuran file terlalu besar kak! Maksimal 5MB yaa 🎀");
       return;
@@ -413,6 +460,9 @@
       mimeType = file.type;
     }
 
+    const estimasiFinal = hitungEstimasi();
+    const kategoriTampil = document.getElementById("kategori_deadline_tampil").value;
+
     const dataOrder = {
       nama_nim: document.getElementById("nama_nim").value,
       universitas: document.getElementById("universitas").value,
@@ -423,11 +473,11 @@
       jenis_tugas: document.getElementById("jenis_tugas").value,
       judul: document.getElementById("judul").value,
       deadline: document.getElementById("deadline").value.replace("T", " "),
-      kategori_deadline: document.getElementById("kategori_deadline").value === "h1" ? "H-1 (Rp3.500/hal)" : "Normal (Rp2.500/hal)",
+      kategori_deadline: kategoriTampil,
       jumlah_halaman: document.getElementById("jumlah_halaman").value,
       jumlah_referensi: document.getElementById("jumlah_referensi").value,
       request: document.getElementById("request").value || "-",
-      estimasi_harga: hitungEstimasi(),
+      estimasi_harga: estimasiFinal,
       fileData: fileData,
       fileName: fileName,
       mimeType: mimeType
@@ -437,7 +487,6 @@
 
     if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
       try {
-        // Mengirim tanpa header application/json agar CORS preflight dilewati dan respon JSON bisa dibaca
         const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify(dataOrder)
