@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joki Tugas Pink 🎀 - Form Pemesanan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg: #fff0f5;
+      --pink-card: #ffffff;
+      --pink-primary: #ff69b4;
+      --pink-dark: #d63384;
+      --pink-soft: #ffe4e1;
+      --text-main: #4a3b42;
+      --text-muted: #7a6870;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background-color: var(--pink-bg);
+      color: var(--text-main);
+      padding: 20px 15px 50px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      color: #fff;
+      padding: 28px 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.8rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 8px;
+    }
+
+    .header-card p {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--pink-card);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(214, 51, 132, 0.08);
+      border: 2px solid var(--pink-soft);
+    }
+
+    .section-title {
+      color: var(--pink-dark);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .price-box {
+      background: var(--pink-bg);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--pink-primary);
+    }
+
+    .price-box h3 {
+      font-size: 0.95rem;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .price-box ul {
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .price-box li {
+      margin-bottom: 4px;
+    }
+
+    .bonus-badge {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #f5c6d6;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #fffafc;
+      transition: border-color 0.2s;
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      background-color: #fff0f5;
+      border: 1.5px dashed var(--pink-primary);
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--pink-primary);
+      background-color: #fff;
+    }
+
+    .file-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .estimasi-box {
+      background: #fff5f8;
+      border: 2px solid var(--pink-primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .estimasi-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .estimasi-harga {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ff69b4, #d63384);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(214, 51, 132, 0.3);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media (max-width: 500px) {
+      .price-grid, .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <h1>🎀 Joki Tugas Pink 💗📝</h1>
+    <p>Hai kak, selamat datang! Isi form di bawah ini untuk fix order & konsultasi tugasmu yaa ✨</p>
+  </div>
+
+  <!-- Daftar Harga -->
+  <div class="card">
+    <div class="section-title">🎀 Daftar Harga Pengerjaan ✨</div>
+    <div class="price-grid">
+      <div class="price-box">
+        <h3>💸 Harga Pengerjaan</h3>
+        <ul>
+          <li>• <b>Deadline normal:</b> Rp2.500/hal</li>
+          <li>• <b>Deadline H-1:</b> Rp3.500/hal</li>
+        </ul>
+      </div>
+      <div class="price-box">
+        <h3>📚 Referensi</h3>
+        <ul>
+          <li>• <b>3 referensi pertama:</b> GRATIS</li>
+          <li>• <b>Tambahan:</b> Rp1.000/artikel</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bonus-badge">
+      🎁 <b>FREE Cover</b> & <b>Revisi maksimal 3 kali!</b><br>
+      <small>Bisa request footnote/bodynote, tahun terbit jurnal & sumber rujukan sesuai ketentuan dosen ☺️💕</small>
+    </div>
+  </div>
+
+  <!-- Form Pemesanan -->
+  <div class="card">
+    <div class="section-title">୨୧ ‧₊˚ 📋 FORM DATA PEMESANAN ˚₊‧ ୨୧</div>
+    <form id="orderForm">
+      <div class="form-group">
+        <label>🌷 Nama / NIM *</label>
+        <input type="text" id="nama_nim" required placeholder="Contoh: Andini / 2415040080">
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>🏫 Universitas *</label>
+          <input type="text" id="universitas" required placeholder="Nama Universitas">
+        </div>
+        <div class="form-group">
+          <label>📚 Fakultas *</label>
+          <input type="text" id="fakultas" required placeholder="Nama Fakultas">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>🎓 Prodi *</label>
+          <input type="text" id="prodi" required placeholder="Program Studi">
+        </div>
+        <div class="form-group">
+          <label>📝 Mata Kuliah *</label>
+          <input type="text" id="matkul" required placeholder="Nama Mata Kuliah">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>👩🏻‍🏫 Dosen Pengampu *</label>
+          <input type="text" id="dosen" required placeholder="Nama Dosen">
+        </div>
+        <div class="form-group">
+          <label>📖 Jenis Tugas *</label>
+          <select id="jenis_tugas" required>
+            <option value="Makalah">Makalah</option>
+            <option value="Artikel">Artikel</option>
+            <option value="Review Jurnal">Review Jurnal</option>
+            <option value="Essay / Resume">Essay / Resume</option>
+            <option value="PPT / Presentasi">PPT / Presentasi</option>
+            <option value="Tugas Lainnya">Tugas Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📃 Topik / Judul Tugas *</label>
+        <input type="text" id="judul" required placeholder="Tuliskan topik atau judul yang dibahas">
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>⏰ Tanggal & Jam Deadline *</label>
+          <input type="datetime-local" id="deadline" required>
+        </div>
+        <div class="form-group">
+          <label>⚡ Kategori Deadline *</label>
+          <select id="kategori_deadline" onchange="hitungEstimasi()">
+            <option value="normal">Normal (Rp2.500/hal)</option>
+            <option value="h1">H-1 / Kilat (Rp3.500/hal)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>📄 Estimasi Jumlah Halaman</label>
+          <input type="number" id="jumlah_halaman" min="1" value="5" oninput="hitungEstimasi()">
+        </div>
+        <div class="form-group">
+          <label>📚 Total Referensi (3 Gratis)</label>
+          <input type="number" id="jumlah_referensi" min="0" value="3" oninput="hitungEstimasi()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📎 Upload File Ketentuan Tugas / RPS (Opsional)</label>
+        <input type="file" id="file_tugas" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        <span class="file-hint">Format: PDF, Word (.doc/.docx), atau Gambar (Maks. 5MB)</span>
+      </div>
+
+      <div class="form-group">
+        <label>🪄 Request & Ketentuan Tambahan</label>
+        <textarea id="request" rows="3" placeholder="Contoh: Pakai bodynote APA 7th, minimal 5 jurnal tahun 2020-2026..."></textarea>
+      </div>
+
+      <div class="estimasi-box">
+        <span>Estimasi Total Biaya:</span>
+        <div class="estimasi-harga" id="tampilan_harga">Rp12.500</div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        Kirim Orderan & Lanjut ke WhatsApp 🎀
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ================= KONFIGURASI =================
+  const NOMOR_WA_ADMIN = "628887727415";
+  const GOOGLE_SCRIPT_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DISINI";
+  // ===============================================
+
+  function formatRupiah(angka) {
+    return "Rp" + angka.toLocaleString("id-ID");
+  }
+
+  function hitungEstimasi() {
+    const kategori = document.getElementById("kategori_deadline").value;
+    const halaman = parseInt(document.getElementById("jumlah_halaman").value) || 0;
+    const referensi = parseInt(document.getElementById("jumlah_referensi").value) || 0;
+
+    const hargaPerHal = kategori === "h1" ? 3500 : 2500;
+    const biayaHalaman = halaman * hargaPerHal;
+    const referensiTambahan = referensi > 3 ? (referensi - 3) * 1000 : 0;
+    const total = biayaHalaman + referensiTambahan;
+
+    document.getElementById("tampilan_harga").innerText = formatRupiah(total);
+    return formatRupiah(total);
+  }
+
+  hitungEstimasi();
+
+  // Fungsi membaca file menjadi Base64
+  function bacaFileBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = error => reject(error);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("orderForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById("file_tugas");
+    const file = fileInput.files[0];
+
+    // Validasi ukuran file maksimal 5MB
+    if (file && file.size > 5 * 1024 * 1024) {
+      alert("Ukuran file terlalu besar kak! Maksimal 5MB yaa 🎀");
+      return;
+    }
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.innerText = file ? "Mengunggah file & menyimpan orderan... ⏳" : "Menyimpan data pesanan... ⏳";
+
+    let fileData = null;
+    let fileName = null;
+    let mimeType = null;
+
+    if (file) {
+      fileData = await bacaFileBase64(file);
+      fileName = file.name;
+      mimeType = file.type;
+    }
+
+    const dataOrder = {
+      nama_nim: document.getElementById("nama_nim").value,
+      universitas: document.getElementById("universitas").value,
+      fakultas: document.getElementById("fakultas").value,
+      prodi: document.getElementById("prodi").value,
+      matkul: document.getElementById("matkul").value,
+      dosen: document.getElementById("dosen").value,
+      jenis_tugas: document.getElementById("jenis_tugas").value,
+      judul: document.getElementById("judul").value,
+      deadline: document.getElementById("deadline").value.replace("T", " "),
+      kategori_deadline: document.getElementById("kategori_deadline").value === "h1" ? "H-1 (Rp3.500/hal)" : "Normal (Rp2.500/hal)",
+      jumlah_halaman: document.getElementById("jumlah_halaman").value,
+      jumlah_referensi: document.getElementById("jumlah_referensi").value,
+      request: document.getElementById("request").value || "-",
+      estimasi_harga: hitungEstimasi(),
+      fileData: fileData,
+      fileName: fileName,
+      mimeType: mimeType
+    };
+
+    let linkFileDrive = "Tidak ada file dilampirkan";
+
+    if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
+      try {
+        // Mengirim tanpa header application/json agar CORS preflight dilewati dan respon JSON bisa dibaca
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(dataOrder)
+        });
+        const result = await response.json();
+        if (result.fileUrl) {
+          linkFileDrive = result.fileUrl;
+        }
+      } catch (err) {
+        console.error("Error saat mengirim ke Apps Script:", err);
+        if (file) linkFileDrive = "File terkirim ke sistem (cek Google Drive admin)";
+      }
+    }
+
+    const pesanWA = `🎀 Hai kak admin Joki Tugas Pink! Aku mau fix order yaa 💗📝
+
+୨୧ ‧₊˚ 📋 FORM DATA PEMESANAN ˚₊‧ ୨୧
+
+🌷 Nama/NIM : ${dataOrder.nama_nim}
+🏫 Universitas : ${dataOrder.universitas}
+📚 Fakultas : ${dataOrder.fakultas}
+🎓 Prodi : ${dataOrder.prodi}
+📝 Mata Kuliah : ${dataOrder.matkul}
+👩🏻‍🏫 Dosen Pengampu : ${dataOrder.dosen}
+📖 Jenis Tugas : ${dataOrder.jenis_tugas}
+📃 Judul : ${dataOrder.judul}
+⏰ Deadline : ${dataOrder.deadline} (${dataOrder.kategori_deadline})
+📄 Estimasi : ${dataOrder.jumlah_halaman} hal | ${dataOrder.jumlah_referensi} ref
+🪄 Request : ${dataOrder.request}
+💸 Estimasi Biaya : ${dataOrder.estimasi_harga}
+📎 File Ketentuan/RPS : ${linkFileDrive}
+
+Terima kasih kak! 🎀✨`;
+
+    const waUrl = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesanWA)}`;
+
+    btn.innerText = "Berhasil! Mengalihkan ke WhatsApp... 🎀";
+    window.location.href = waUrl;
+  });
+</script>
+
+</body>
+</html>
